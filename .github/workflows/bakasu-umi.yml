@@ -37,6 +37,7 @@ jobs:
           name: umi-LineageOS-24.0-20261129-BakaSU
           path: .work/bakasu/dist/
           if-no-files-found: error
+          include-hidden-files: true
           retention-days: 30
           compression-level: 1
       - name: Upload compiler log
