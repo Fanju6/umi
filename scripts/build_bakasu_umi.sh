@@ -99,5 +99,7 @@ fi
 make -C "$kernel" "${args[@]}" -j"${JOBS:-8}" Image dtbs
 [[ "$(<"$out/include/config/kernel.release")" == "$STOCK_KERNEL_RELEASE" ]]
 image="$out/arch/arm64/boot/Image"
-grep -aFq 'BakaSU' "$image"
+grep -aFq "${BAKASU_SHA:0:8}" "$image"
+grep -Eq '[[:space:]]ksu_handle_execveat$' "$out/System.map"
+grep -Eq '[[:space:]]ksu_handle_sys_reboot$' "$out/System.map"
 sha256sum "$image"
