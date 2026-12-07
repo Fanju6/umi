@@ -3,7 +3,7 @@ name: BakaSU for umi / LineageOS 24.0
 on:
   workflow_dispatch:
   push:
-    branches: [main, bakasu/lineage-24.0-umi]
+    branches: [main]
     paths:
       - '.github/workflows/bakasu-umi.yml'
       - 'config/bakasu-umi.env'
@@ -11,6 +11,7 @@ on:
       - 'scripts/*_bakasu_umi.sh'
       - 'scripts/check_experimental_boot.py'
       - 'scripts/inspect_stock_boot.py'
+      - 'tests/**'
 
 permissions:
   contents: read
@@ -21,6 +22,8 @@ jobs:
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
+      - name: Test boot image validation
+        run: python3 -m unittest discover -s tests
       - name: Install kernel build dependencies
         run: |
           sudo apt-get update
