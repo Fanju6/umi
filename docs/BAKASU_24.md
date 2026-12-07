@@ -4,7 +4,7 @@ The target is Xiaomi Mi 10 (`umi`) on `24.0-20261129-NIGHTLY-umi`. The build use
 
 The packaging step checks the downloaded boot image against LineageOS's SHA-256, replaces its kernel, and verifies that the ramdisk, DTB, header and command line match the original. It rebuilds and verifies the AVB hash footer on the candidate. The named GitHub Actions artifact includes the boot candidate, checksum and verification report.
 
-On Ubuntu 24.04, install `bc bison flex libssl-dev libelf-dev binutils-aarch64-linux-gnu binutils-arm-linux-gnueabi` and run:
+On Ubuntu 24.04, install `bc bison cpio flex libssl-dev libelf-dev binutils-aarch64-linux-gnu binutils-arm-linux-gnueabi` and run:
 
 ```sh
 bash scripts/build_bakasu_umi.sh

@@ -31,10 +31,8 @@ if [[ -f "$driver/.git/shallow" ]]; then
 fi
 
 patch="$repo/patches/bakasu-umi-4.19.patch"
-if git -C "$kernel" apply --check "$patch"; then
+if ! git -C "$kernel" apply --reverse --check "$patch" 2>/dev/null; then
     git -C "$kernel" apply "$patch"
-else
-    git -C "$kernel" apply --reverse --check "$patch"
 fi
 if [[ ! -L "$kernel/drivers/kernelsu" ]]; then
     ln -s ../../BakaSU/kernel "$kernel/drivers/kernelsu"
@@ -94,7 +92,8 @@ for option in SUSFS TRACEPOINT_HOOK DEBUG; do
 done
 
 if [[ "${DRIVER_ONLY:-0}" == 1 ]]; then
-    make -C "$kernel" "${args[@]}" -j"${JOBS:-8}" security/selinux/ drivers/kernelsu/
+    make -C "$kernel" "${args[@]}" -j"${JOBS:-8}" security/selinux/
+    make -C "$kernel" "${args[@]}" -j"${JOBS:-8}" drivers/kernelsu/
     exit
 fi
 make -C "$kernel" "${args[@]}" -j"${JOBS:-8}" Image dtbs
