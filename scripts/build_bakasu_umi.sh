@@ -56,6 +56,15 @@ elif [[ ! -x "$clang_dir/bin/clang" ]]; then
         tar -xzf - -C "$clang_dir"
 fi
 export PATH="$clang_dir/bin:$PATH"
+# This Android LLD needs libxml2.so.16. Keep it in the working directory on Ubuntu 24.04.
+host_lib="$work/tools/clang-host-libs/usr/lib/x86_64-linux-gnu"
+if [[ ! -f "$host_lib/libxml2.so.16" ]]; then
+    package="$work/tools/libxml2-16.deb"
+    curl -fLsS --retry 3 --connect-timeout 20 --max-time 120 "$CLANG_LIBXML_DEB" -o "$package"
+    printf '%s  %s\n' "$CLANG_LIBXML_SHA" "$package" | sha256sum -c -
+    dpkg-deb -x "$package" "$work/tools/clang-host-libs"
+fi
+export LD_LIBRARY_PATH="$host_lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 clang --version | tee "$work/clang-version.txt"
 grep -Fq 'clang version 22.0.2' "$work/clang-version.txt"
 
