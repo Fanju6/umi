@@ -1,4 +1,8 @@
-# KernelSU for Xiaomi Mi 10 (umi)
+# Root for Xiaomi Mi 10 (umi)
+
+当前适配目标为 **BakaSU + LineageOS `24.0-20261129-NIGHTLY-umi`**。构建使用原 ROM 对应的 Linux 4.19.325 和 Android Clang 22.0.2。见 [BakaSU 构建与镜像校验](docs/BAKASU_24.md)。
+
+## 历史基线：KernelSU v3.3.1 / LineageOS 23.2
 
 基于 **[官方 KernelSU](https://github.com/tiann/KernelSU)** 的小米 10（`umi`）移植项目，适配 **LineageOS 23.2 / Android 16 / Linux 4.19**。提供固定上游版本、可审查的兼容补丁、自动构建与镜像完整性检查，以及真机验收记录。不使用 KernelSU Next。
 

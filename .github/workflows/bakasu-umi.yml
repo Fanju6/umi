@@ -1,0 +1,48 @@
+name: BakaSU for umi / LineageOS 24.0
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, bakasu/lineage-24.0-umi]
+    paths:
+      - '.github/workflows/bakasu-umi.yml'
+      - 'config/bakasu-umi.env'
+      - 'patches/bakasu-umi-4.19.patch'
+      - 'scripts/*_bakasu_umi.sh'
+      - 'scripts/check_experimental_boot.py'
+      - 'scripts/inspect_stock_boot.py'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install kernel build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc bison flex libssl-dev libelf-dev binutils-aarch64-linux-gnu binutils-arm-linux-gnueabi
+      - name: Build pinned LineageOS kernel with BakaSU
+        shell: bash
+        run: JOBS="$(nproc)" bash scripts/build_bakasu_umi.sh 2>&1 | tee bakasu-build.log
+      - name: Package and verify the matching Android 17 boot image
+        shell: bash
+        run: bash scripts/package_bakasu_umi.sh
+      - name: Upload boot candidate and verification report
+        uses: actions/upload-artifact@v4
+        with:
+          name: umi-LineageOS-24.0-20261129-BakaSU
+          path: .work/bakasu/dist/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 1
+      - name: Upload compiler log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bakasu-build-log
+          path: bakasu-build.log
+          if-no-files-found: ignore

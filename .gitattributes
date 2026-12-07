@@ -1,0 +1,3 @@
+config/bakasu-umi.env text eol=lf
+scripts/*_bakasu_umi.sh text eol=lf
+patches/*.patch text eol=lf -whitespace
